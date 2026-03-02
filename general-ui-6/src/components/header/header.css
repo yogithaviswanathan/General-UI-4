@@ -1,0 +1,265 @@
+/* ──────────────────────────────────────────────
+   HEADER
+────────────────────────────────────────────── */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #ffffff;
+    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.25s ease;
+}
+
+.header--scrolled {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ── Logo ─────────────────────────────────── */
+.header__logo {
+    font-family: 'Sarala', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* ── Orange pill nav — desktop + tablet ───── */
+.header__nav {
+    background: #e87c1e;
+    border-radius: 50px;
+    padding: 10px 28px;
+}
+
+.header__nav-list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.header__nav-link {
+    font-family: 'Sarala', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.header__nav-link:hover {
+    opacity: 0.75;
+}
+
+/* ── Hamburger — MOBILE ONLY (hidden by default) */
+.header__burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #1a1a1a;
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.header__burger:hover {
+    color: #e87c1e;
+}
+
+
+/* ══════════════════════════════════════════════
+   SIDEBAR — mobile slide-in from left
+══════════════════════════════════════════════ */
+
+/* Dark overlay behind the sidebar */
+.sidebar__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    z-index: 1100;
+    pointer-events: none;
+    transition: background 0.35s ease;
+}
+
+.sidebar__overlay--visible {
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: auto;
+}
+
+/* Sidebar panel */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 280px;
+    background: #ffffff;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.18);
+
+    /* Hidden: slid off-screen to the left */
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Only shown on mobile */
+    /* (visibility toggled by the --open class, but panel is rendered in DOM always) */
+}
+
+.sidebar--open {
+    transform: translateX(0);
+}
+
+/* ── Sidebar head: logo + × close ─────────── */
+.sidebar__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px 18px;
+}
+
+.sidebar__logo {
+    font-family: 'Sarala', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+}
+
+.sidebar__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #444;
+    padding: 4px;
+    line-height: 1;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar__close:hover {
+    color: #e87c1e;
+    background: #fdf4ec;
+}
+
+/* ── Thin divider line ────────────────────── */
+.sidebar__divider {
+    height: 1px;
+    background: #f0ece8;
+    margin: 0 24px;
+}
+
+/* ── Nav list ─────────────────────────────── */
+.sidebar__list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Stagger animation for each link when sidebar opens */
+.sidebar--open .sidebar__list li {
+    animation: sidebar-link-in 0.3s ease both;
+    animation-delay: calc(0.05s + var(--i, 0) * 0.045s);
+}
+
+@keyframes sidebar-link-in {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.sidebar__link {
+    font-family: 'Sarala', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #1a1a1a;
+    text-decoration: none;
+    display: block;
+    padding: 14px 28px;
+    border-left: 3px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.sidebar__link:hover {
+    color: #e87c1e;
+    border-left-color: #e87c1e;
+    background: #fdf4ec;
+}
+
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+
+/* ── Tablet (601px – 900px): full nav, NO hamburger ── */
+@media (max-width: 900px) {
+    .header__inner {
+        padding: 14px 24px;
+    }
+
+    /* Nav stays visible — shrink font + gap slightly */
+    .header__nav {
+        padding: 9px 20px;
+    }
+
+    .header__nav-list {
+        gap: 18px;
+    }
+
+    .header__nav-link {
+        font-size: 13px;
+    }
+
+    /* Burger stays hidden on tablet */
+    .header__burger {
+        display: none;
+    }
+}
+
+/* ── Mobile (≤600px): hide nav, show hamburger ── */
+@media (max-width: 600px) {
+    .header__inner {
+        padding: 12px 16px;
+    }
+
+    /* Hide the pill nav on mobile */
+    .header__nav {
+        display: none;
+    }
+
+    /* Show hamburger on mobile */
+    .header__burger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
